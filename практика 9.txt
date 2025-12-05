@@ -1,0 +1,102 @@
+=
+
+def is_leap_year(year):
+    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+
+def print_leap_result(year, is_leap):
+    if is_leap:
+        return f"{year} год - високосный"
+    else:
+        return f"{year} год - не високосный"
+
+def process_young_user(age):
+    return f"Доступ к приложению закрыт. Вам {age} лет, а должно быть не менее 15 лет."
+
+def process_old_user(age):
+    return f"Вам {age} лет. Перенаправляем на сайт пенсионного фонда...\nhttps://www.pfrf.ru/"
+
+def process_valid_age(age):
+    return f"Вам {age} лет. Регистрация успешно завершена! Добро пожаловать в приложение!"
+
+def process_valid_name(name):
+    return f"Привет, {name}! Регистрация прошла успешно!"
+
+def process_name_with_digits(name):
+    return "Ошибка! Имя не должно содержать цифры."
+
+def process_name_with_special_chars(name):
+    return "Ошибка! Имя не должно содержать специальные символы."
+
+def process_empty_name():
+    return "Ошибка! Имя не может быть пустым."
+
+
+def run_leap_year_check():
+    """Задание 1 - Проверка високосного года"""
+    print("\n=== Проверка високосного года ===")
+    try:
+        year = int(input("Введите год: "))
+        is_leap = is_leap_year(year)
+        print(print_leap_result(year, is_leap))
+    except ValueError:
+        print("Ошибка! Пожалуйста, введите корректный год.")
+
+def run_age_check():
+    """Задание 2 - Проверка возраста"""
+    print("\n=== Проверка возраста ===")
+    try:
+        age = int(input("Введите ваш возраст: "))
+        
+        if age < 15:
+            print(process_young_user(age))
+        elif age > 100:
+            print(process_old_user(age))
+        else:
+            print(process_valid_age(age))
+            
+    except ValueError:
+        print("Ошибка! Пожалуйста, введите корректный возраст (число).")
+
+def run_name_check():
+    """Задание 3 - Проверка имени"""
+    print("\n=== Проверка имени ===")
+    name = input("Введите ваше имя: ").strip()
+    
+    if not name:
+        print(process_empty_name())
+    elif any(char.isdigit() for char in name):
+        print(process_name_with_digits(name))
+    elif not name.replace(" ", "").isalpha():
+        print(process_name_with_special_chars(name))
+    else:
+        print(process_valid_name(name))
+
+
+def main():
+    print("Добро пожаловать в программу!")
+    
+    while True:
+        print("\n" + "="*40)
+        print("Выберите задание для выполнения:")
+        print("1 - Проверка високосного года")
+        print("2 - Проверка возраста")
+        print("3 - Проверка имени")
+        print("0 - Выход")
+        
+        choice = input("Ваш выбор: ")
+        
+        if choice == "1":
+            run_leap_year_check()
+        elif choice == "2":
+            run_age_check()
+        elif choice == "3":
+            run_name_check()
+        elif choice == "0":
+            print("До свидания!")
+            break
+        else:
+            print("Неверный выбор. Пожалуйста, выберите 1, 2, 3 или 0.")
+
+
+if name == "__main__":
+    main()
